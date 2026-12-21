@@ -163,9 +163,17 @@ def main():
             errors.append(f'{f}: {e}'); print('CHYBA', f, e); continue
         if dry:
             print('náhled', slug); open(f'/tmp/{slug}.html', 'w', encoding='utf8').write(out); continue
-        if os.path.exists(os.path.join(ROOT, slug + '.html')): raise SystemExit(f'{slug}.html už existuje')
-        open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf8').write(out)
-        register(a, when)
+        path = os.path.join(ROOT, slug + '.html')
+        if os.path.exists(path):
+            # Po úspěšném pushi webu může selhat nasazení nebo zápis fronty.
+            with open(path, encoding='utf8') as existing:
+                if existing.read() != out:
+                    raise SystemExit(f'{slug}.html už existuje s jiným obsahem')
+            print('opakování publikace', slug)
+        else:
+            with open(path, 'x', encoding='utf8') as page:
+                page.write(out)
+            register(a, when)
         os.makedirs(os.path.join(qdir, 'vydane'), exist_ok=True)
         shutil.move(os.path.join(qdir, f), os.path.join(qdir, 'vydane', f))
         done.append(slug); print('vydáno', slug)
