@@ -43,6 +43,7 @@ Odstavec. **tučně**, [odkaz](/adresa.html)
 | 21. 12. 2026 | Hry na Vánoce | hry-na-vanoce |
 | 28. 12. 2026 | Otázky na konec roku | otazky-na-konec-roku |
 | 4. 1. 2027 | Hry do auta | hry-do-auta |
+| 4. 1. 2027 | Detektiv Bony (reklamní článek) | detektiv-bony |
 | 11. 1. 2027 | Valentýn doma | valentyn-doma |
 | 18. 1. 2027 | Kvíz pro páry | kviz-pro-pary |
 | 25. 1. 2027 | Hry pro páry na doma | hry-pro-pary-na-doma |
